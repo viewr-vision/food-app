@@ -9,6 +9,11 @@
       "source": "/physics",
       "destination": "/sim-to-real",
       "permanent": true
+    },
+    {
+      "source": "/simstudio/:path*",
+      "destination": "https://simstudio.argonrobotics.ai/:path*",
+      "permanent": false
     }
   ],
   "headers": [
