@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Simulating Temple for speech AI · Argon Robotics</title>
+  <meta name="description" content="A private partner brief from Argon Robotics on simulating Temple's two-sensor device to train speech AI." />
+  <meta property="og:title" content="Simulating Temple for speech AI · Argon Robotics" />
+  <meta property="og:description" content="A private partner brief from Argon Robotics." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.argonrobotics.ai/temple" />
+  <meta property="og:site_name" content="Argon Robotics" />
+  <link rel="icon" type="image/svg+xml" href="/favicon-a.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #f3f2ed;
+      --panel: #fbfaf6;
+      --line: rgba(22,25,26,.10);
+      --line-strong: rgba(22,25,26,.22);
+      --grid: rgba(40,60,20,.045);
+      --fg: #16191a;
+      --fg-2: #2e3230;
+      --muted: #6b6f6c;
+      --faint: #9a9d98;
+      --accent: #c8f542;
+      --accent-ink: #4f7000;
+      --accent-soft: rgba(200,245,66,.22);
+      --on-accent: #16191a;
+      --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+      --f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --col: 720px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-attachment: fixed;
+      font-family: var(--f-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    a { color: inherit; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 1px; }
+    .wrap { max-width: var(--col); margin: 0 auto; }
+
+    /* top bar */
+    header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 40px 44px; }
+    .brand { display: inline-flex; align-items: center; gap: 3.6px; text-decoration: none; color: var(--fg); }
+    .brand svg { width: 30px; height: 30px; flex: none; display: block; }
+    .brand svg path { stroke: var(--accent-ink); }
+    .logo-word { font: 600 24px/1 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.035em; }
+    nav.main { display: flex; gap: 18px; }
+    nav.main a { font-size: 12.5px; text-decoration: none; color: var(--muted); padding-bottom: 3px; border-bottom: 1px solid var(--line-strong); transition: color .15s, border-color .15s; }
+    nav.main a:hover { color: var(--fg); border-color: var(--accent-ink); }
+
+    main { padding-bottom: 80px; }
+
+    /* title and metadata */
+    .ph1 { font: 400 clamp(40px, 6vw, 60px)/1.02 var(--f-serif); letter-spacing: -.015em; margin: 8px 0 26px; text-wrap: balance; }
+    .ph1 em { color: var(--accent-ink); }
+    .meta { display: grid; grid-template-columns: 110px 1fr; gap: 4px 16px; font-size: 12px; margin: 0 0 40px; }
+    .meta dt { color: var(--muted); }
+    .meta dd { margin: 0; color: var(--fg); min-width: 0; }
+    .meta .tag { display: inline-block; background: var(--accent); color: var(--on-accent); font: 500 10px/1.3 var(--f-mono); padding: 2px 5px; border-radius: 1px; }
+
+    /* prose */
+    .prose { font-family: var(--f-serif); font-size: 21px; line-height: 1.5; color: var(--fg-2); }
+    .prose p { margin: 0 0 .95em; }
+    .prose .lede { font-size: 26px; line-height: 1.3; color: var(--fg); }
+    .prose a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .prose sup { font: 500 .52em/0 var(--f-mono); margin-left: 1px; }
+    .prose sup a { text-decoration: none; }
+    .prose h2 { font: 400 32px/1.12 var(--f-serif); color: var(--fg); margin: 60px 0 14px; text-wrap: balance; }
+    .prose .callout { border-left: 2px solid var(--accent); padding: 2px 0 2px 22px; margin: 30px 0; font-style: italic; font-size: 25px; line-height: 1.3; color: var(--fg); }
+    .prose .context-bar { font: 400 12.5px/1.6 var(--f-mono); color: var(--fg-2); background: var(--panel); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent-ink); border-radius: 2px; padding: 12px 14px; margin: 0 0 28px; }
+    .prose .context-bar a { color: var(--fg); text-decoration-color: var(--accent-ink); text-underline-offset: 3px; }
+    .nda-note { font: 400 12.5px/1.6 var(--f-mono); color: var(--fg); background: var(--accent-soft); border: 1px solid var(--line-strong); border-radius: 2px; padding: 12px 14px; margin-top: 14px; }
+    .nda-note a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .refgroup { margin-top: 56px; }
+    .refgroup h3 { font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+    .refgroup ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); counter-reset: r; }
+    .refgroup li { counter-increment: r; display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font: 400 12px/1.55 var(--f-mono); color: var(--muted); }
+    .refgroup li::before { content: counter(r, decimal-leading-zero); color: var(--faint); }
+    .refgroup li b { font: 400 16.5px/1.3 var(--f-serif); color: var(--fg); }
+    .refgroup li a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+    .refgroup li a:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
+    .refgroup li:target { background: var(--accent-soft); }
+
+    /* figures */
+    .fig { margin: 30px 0 32px; }
+    .panel { position: relative; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 2px; padding: 34px 16px 16px; min-width: 0; }
+    .det { position: absolute; top: -1px; left: -1px; background: var(--accent); color: var(--on-accent); font: 500 10px/1 var(--f-mono); padding: 5px 7px; border-radius: 1px; white-space: nowrap; }
+    figcaption { font: 400 11.5px/1.5 var(--f-mono); color: var(--muted); margin-top: 10px; }
+    .panel svg { display: block; width: 100%; height: auto; }
+    .flow-tall { display: none !important; }
+
+    /* two strategies */
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .strat { padding: 38px 16px 18px; }
+    .strat .sno { font: 500 11.5px/1.4 var(--f-mono); color: var(--accent-ink); margin: 20px 0 5px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .strat h3 { font: 400 25px/1.12 var(--f-serif); color: var(--fg); margin: 0 0 10px; text-wrap: balance; }
+    .strat .how { font-size: 18.5px; line-height: 1.42; margin: 0 0 .6em; }
+    .strat .how:last-child { margin-bottom: 0; }
+
+    /* results table */
+    .tablewrap { overflow-x: auto; margin: 24px 0 12px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--panel); }
+    table { border-collapse: collapse; width: 100%; font: 400 12.5px/1.5 var(--f-mono); }
+    th { text-align: left; font: 500 11px/1.3 var(--f-mono); color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    td { padding: 12px 14px 13px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--fg-2); }
+    tr:last-child td { border-bottom: 0; }
+    th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 92px; }
+    td.n { font-size: 15px; font-weight: 500; color: var(--fg); }
+    td small { display: block; font-size: 11px; color: var(--muted); }
+    tr.now td { background: var(--accent-soft); color: var(--fg); }
+    tr.now .name { font-weight: 600; }
+    tr.now td.n { font-weight: 600; color: var(--accent-ink); }
+    tr.now small { color: var(--fg-2); }
+    .bar { display: block; height: 3px; margin-top: 8px; background: var(--line); }
+    .bar i { display: block; height: 3px; background: var(--muted); }
+    tr.now .bar i { background: var(--accent-ink); }
+    .prose .after { font: 400 12.5px/1.6 var(--f-mono); color: var(--fg); margin: 0 0 6px; }
+    .prose .fine { font: 400 11.5px/1.6 var(--f-mono); color: var(--muted); margin: 0; }
+
+    /* spec list */
+    .specs { list-style: none; padding: 0; margin: 22px 0 0; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--panel); counter-reset: s; }
+    .specs li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 15px 16px; border-bottom: 1px solid var(--line); }
+    .specs li:last-child { border-bottom: 0; }
+    .specs li::before { content: counter(s, decimal-leading-zero); font: 500 11.5px/1 var(--f-mono); color: var(--accent-ink); padding-top: 8px; }
+    .specs b { display: block; font: 400 21px/1.25 var(--f-serif); color: var(--fg); }
+    .specs span { display: block; font: 400 12.5px/1.55 var(--f-mono); color: var(--muted); margin-top: 3px; }
+
+    footer.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+    footer.foot a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+    footer.foot a:hover { color: var(--fg); text-decoration-color: var(--accent-ink); }
+
+    /* diagrams */
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .k { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .ink { color: #16191a; }
+    .mid { color: #6b6f6c; }
+    .grn { color: #4f7000; }
+    .hair { fill: none; stroke: rgba(22,25,26,.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .box { fill: #f3f2ed; stroke: rgba(22,25,26,.22); stroke-width: 1; }
+    .hot { fill: rgba(200,245,66,.14); stroke: #c8f542; stroke-width: 3; }
+    .chip { fill: #c8f542; stroke: #16191a; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .tape { fill: #fbfaf6; stroke: #4f7000; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .dot { fill: #16191a; }
+    .t1 { font: 600 12px var(--f-mono); fill: #16191a; }
+    .t2 { font: 400 10.5px var(--f-mono); fill: #6b6f6c; }
+    .t3 { font: 400 10px var(--f-mono); fill: #6b6f6c; }
+    .c { text-anchor: middle; }
+
+    @media (max-width: 640px) {
+      header.top { padding-block: 24px 30px; }
+      nav.main { gap: 14px; }
+      .prose { font-size: 19.5px; }
+      .prose .lede { font-size: 23px; }
+      .prose h2 { font-size: 29px; margin-top: 50px; }
+      .prose .callout { font-size: 22.5px; padding-left: 18px; }
+      .meta { grid-template-columns: 96px 1fr; gap: 4px 12px; }
+      .panel { padding: 34px 12px 12px; }
+      .flow-wide { display: none !important; }
+      .panel svg.flow-tall { display: block !important; max-width: 380px; margin: 0 auto; }
+      .pair { grid-template-columns: minmax(0, 1fr); }
+      .strat { padding: 38px 16px 18px; }
+      .strat svg { max-width: 340px; margin: 0 auto; }
+      th, td { padding-left: 12px; padding-right: 12px; }
+      th.n, td.n { width: 84px; }
+      .specs li { padding: 14px 12px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="wave" viewBox="0 0 132 72">
+    <path class="hair" d="M0 36H132"/>
+    <path class="k" d="M0 36q5.500 -8 11 0q5.500 16 11 0q5.500 -30 11 0q5.500 44 11 0q5.500 -58 11 0q5.500 62 11 0q5.500 -60 11 0q5.500 46 11 0q5.500 -34 11 0q5.500 22 11 0q5.500 -12 11 0q5.500 6 11 0"/>
+  </symbol>
+  <symbol id="st1" viewBox="0 0 96 28">
+    <polyline class="k" points="1,14 4,12 8,15 12,11 16,16 20,8 24,5 28,10 32,19 36,24 40,20 44,9 48,3 52,7 56,18 60,23 64,19 68,10 72,6 76,11 80,16 84,12 88,17 92,13 95,14"/>
+  </symbol>
+  <symbol id="st2" viewBox="0 0 96 28">
+    <polyline class="k" points="1,14 4,15 8,12 12,16 16,13 20,10 24,7 28,9 32,17 36,21 40,20 44,12 48,5 52,6 56,15 60,22 64,20 68,13 72,8 76,9 80,15 84,17 88,12 92,15 95,14"/>
+  </symbol>
+  <symbol id="head" viewBox="0 0 76 86">
+    <path class="k ink" d="M58 84C58 72 71 64 72 42C73 17 58 2 39 2C20 2 10 14 10 29C10 35 7 39 3 45C2 48 5 49 9 50L8 55C6 57 7 59 9 60C7 65 9 71 16 71C22 72 27 70 29 71L31 84"/>
+    <path class="hair" d="M17 24C20 15 28 9 39 9C55 9 66 21 65 42C64 54 57 61 53 68"/>
+    <path class="k mid" d="M54 45c4-4 9 0 6 6c-1 3-3 6-6 6"/>
+    <rect class="tape" x="19" y="26" width="30" height="16" rx="4"/>
+    <rect class="chip" x="23" y="29.500" width="9" height="9" rx="1"/>
+    <rect class="chip" x="36" y="29.500" width="9" height="9" rx="1"/>
+  </symbol>
+  <symbol id="ai" viewBox="0 0 152 48">
+    <use href="#st1" class="mid" x="0" y="2" width="44" height="13"/>
+    <use href="#st2" class="mid" x="0" y="34" width="44" height="13"/>
+    <path class="k ink" d="M46 8.500C53 8.500 51 18 58 18M46 40.500C53 40.500 51 30 58 30"/>
+    <rect class="chip" x="58" y="2" width="44" height="44" rx="2"/>
+    <path class="k ink" d="M69 16L80 10L91 24L80 38L69 32L80 24L91 24M69 16L80 24"/>
+    <circle class="dot" cx="69" cy="16" r="2.400"/><circle class="dot" cx="69" cy="32" r="2.400"/>
+    <circle class="dot" cx="80" cy="10" r="2.400"/><circle class="dot" cx="80" cy="24" r="2.400"/><circle class="dot" cx="80" cy="38" r="2.400"/>
+    <circle class="dot" cx="91" cy="24" r="2.400"/>
+    <path class="k ink" d="M103 24H110"/>
+    <path class="k ink" d="M117 13H150M117 24H142M117 35H147"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.argonrobotics.ai/" aria-label="Argon Robotics home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M4.5 28L16 4l11.5 24" stroke-width="2.9" stroke-linejoin="miter" stroke-miterlimit="6"/>
+        <path d="M8.6 20.6h10.2" stroke-width="2.9"/>
+      </svg>
+      <span class="logo-word">rgon</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="https://www.argonrobotics.ai/">Home</a>
+      <a href="https://www.argonrobotics.ai/#research">Research</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="ph1">Simulating Temple for <em>speech AI</em></h1>
+    <dl class="meta">
+      <dt>Prepared for</dt><dd>Temple</dd>
+      <dt>From</dt><dd>Argon Robotics</dd>
+      <dt>Focus</dt><dd>Simulation for Dual-Sensor Speech AI</dd>
+      <dt>Status</dt><dd><span class="tag">Private Partner Brief</span></dd>
+    </dl>
+
+    <div class="prose">
+      <p class="context-bar"><a href="https://www.argonrobotics.ai/">Argon Robotics</a> builds high-fidelity simulations for robotics and biotech companies to train models before real-world deployment, including our open-source physics engine <a href="https://alloy.argonrobotics.ai">Alloy</a><sup><a href="#ref-1">[1]</a></sup> and sim-to-real transfer work<sup><a href="#ref-2">[2]</a></sup>.</p>
+      <p class="lede">Temple captures speech through two tiny motion sensors taped to the side of the head, without a microphone.</p>
+      <p>Because vibrations through skull and skin sound very different from a normal mic, standard speech AI struggles, and recording thousands of hours of real users across English, Hindi, Hinglish, quiet speech, and loud rooms is slow and costly.</p>
+
+      <section>
+        <h2>What simulation is, and how it works</h2>
+        <p>Instead of recording thousands of hours on Temple hardware first, we start with normal microphone speech, which already exists in massive volume, and pass it through a computer simulator of Temple's sensors on a human head. The simulator turns clean voice clips into realistic fake Temple recordings, so the speech AI can practice at scale before seeing much real device audio.</p>
+
+        <figure class="fig">
+          <div class="panel">
+            <span class="det">HOW SIMULATION WORKS</span>
+
+            <svg class="flow-wide" viewBox="0 0 680 180" role="img" aria-label="Normal voice goes into the Temple simulator, which produces realistic two-sensor audio that trains the dual-sensor speech AI.">
+              <rect class="box" x=".5" y=".5" width="184" height="179" rx="2"/>
+              <text class="t1 c" x="92.500" y="28">Normal Voice</text>
+              <use href="#wave" class="ink" x="26.500" y="48" width="132" height="72"/>
+              <text class="t2 c" x="92.500" y="147">recorded with a normal mic</text>
+              <text class="t2 c" x="92.500" y="163">English, Hindi, Hinglish</text>
+
+              <path class="k ink" d="M191 90H217M211 84l6 6l-6 6"/>
+
+              <rect class="hot" x="225.500" y="2" width="229" height="176" rx="2"/>
+              <text class="t1 c" x="340" y="28">Temple Simulator</text>
+              <use href="#head" x="244" y="42" width="76" height="86"/>
+              <text class="t3" x="342" y="53">sensor 1</text>
+              <use href="#st1" class="grn" x="342" y="57" width="96" height="28"/>
+              <text class="t3" x="342" y="98">sensor 2</text>
+              <use href="#st2" class="grn" x="342" y="102" width="96" height="28"/>
+              <text class="t2 c" x="340" y="147">3D head, skin, two sensors</text>
+              <text class="t2 c" x="340" y="163">adds muffling and noise</text>
+
+              <path class="k ink" d="M462 90H488M482 84l6 6l-6 6"/>
+
+              <rect class="box" x="495.500" y=".5" width="184" height="179" rx="2"/>
+              <text class="t1 c" x="587.500" y="28">Dual-Sensor Speech AI</text>
+              <use href="#ai" x="511.500" y="60" width="152" height="48"/>
+              <text class="t2 c" x="587.500" y="147">trained at massive scale,</text>
+              <text class="t2 c" x="587.500" y="163">ready for real recordings</text>
+            </svg>
+
+            <svg class="flow-tall" viewBox="0 0 300 409" role="img" aria-label="Normal voice goes into the Temple simulator, which produces realistic two-sensor audio that trains the dual-sensor speech AI.">
+              <rect class="box" x=".5" y=".5" width="299" height="104" rx="2"/>
+              <use href="#wave" class="ink" x="12" y="26" width="98" height="53"/>
+              <text class="t1" x="124" y="43">Normal Voice</text>
+              <text class="t2" x="124" y="62">recorded with a normal mic</text>
+              <text class="t2" x="124" y="77">English, Hindi, Hinglish</text>
+
+              <path class="k ink" d="M150 110V129M144.500 123.500l5.500 5.500l5.500 -5.500"/>
+
+              <rect class="hot" x="1.500" y="136" width="297" height="137" rx="2"/>
+              <use href="#head" x="22" y="161" width="76" height="86"/>
+              <text class="t1" x="124" y="164">Temple Simulator</text>
+              <text class="t2" x="124" y="183">3D head, skin, two sensors</text>
+              <text class="t2" x="124" y="198">adds muffling and noise</text>
+              <use href="#st1" class="grn" x="124" y="212" width="72" height="21"/>
+              <use href="#st2" class="grn" x="212" y="212" width="72" height="21"/>
+              <text class="t3" x="124" y="250">sensor 1</text>
+              <text class="t3" x="212" y="250">sensor 2</text>
+
+              <path class="k ink" d="M150 279V298M144.500 292.500l5.500 5.500l5.500 -5.500"/>
+
+              <rect class="box" x=".5" y="304.500" width="299" height="104" rx="2"/>
+              <use href="#ai" x="10" y="340" width="104" height="33"/>
+              <text class="t1" x="124" y="347">Dual-Sensor Speech AI</text>
+              <text class="t2" x="124" y="366">trained at massive scale,</text>
+              <text class="t2" x="124" y="381">ready for real recordings</text>
+            </svg>
+          </div>
+          <figcaption>Fig. 01: From everyday speech to Temple training audio.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Two simulation strategies</h2>
+        <p>We combine two complementary strategies so the simulated training audio matches both real human speech and Temple's actual device.</p>
+
+        <figure class="fig">
+          <div class="pair">
+            <article class="panel strat">
+              <span class="det">CAPTURES REAL SPEECH</span>
+              <svg viewBox="0 0 300 114" role="img" aria-label="Clean voice and a small real sample feed a learned model, which produces many varied speech recordings.">
+                <use href="#wave" class="ink" x="4" y="6" width="60" height="33"/>
+                <text class="t3 c" x="34" y="53">clean voice</text>
+                <use href="#st1" class="grn" x="4" y="70" width="60" height="17.500"/>
+                <text class="t3 c" x="34" y="106">real sample</text>
+                <path class="k mid" d="M72 23C90 23 88 48 105 48M72 79C90 79 88 66 105 66"/>
+                <rect class="tape" x="112" y="26" width="76" height="60" rx="2"/>
+                <path class="hair" d="M120 34V78H181"/>
+                <path class="hair" d="M121 38C146 38 152 48 160 60S174 73 181 73M121 48C136 48 142 57 150 67S170 76 181 76"/>
+                <path class="k grn" d="M121 43C141 43 147 52 155 63S172 75 181 75"/>
+                <text class="t3 c" x="150" y="106">learned model</text>
+                <path class="k mid" d="M194 56H214M209 51l5 5l-5 5"/>
+                <use href="#st1" class="ink" x="224" y="3" width="70" height="20.500"/>
+                <use href="#st2" class="grn" x="224" y="25" width="70" height="20.500"/>
+                <use href="#st1" class="mid" x="224" y="47" width="70" height="20.500"/>
+                <use href="#st2" class="ink" x="224" y="69" width="70" height="20.500"/>
+                <text class="t3 c" x="258" y="106">varied speech</text>
+              </svg>
+              <p class="sno">Strategy 01</p>
+              <h3>Data-Driven Acoustic Simulation</h3>
+              <p class="how">Learns directly from a small sample of real recordings how body vibrations soften crisp sounds (like s, t, and k), wobble from word to word, and vary from person to person.</p>
+              <p class="how">Built to scale to tens of thousands of hours across English, Hindi, Hinglish, whispers, and noisy rooms.</p>
+            </article>
+
+            <article class="panel strat">
+              <span class="det">MATCHES TEMPLE HARDWARE</span>
+              <svg viewBox="0 0 300 114" role="img" aria-label="Temple's CAD, circuit board, and chip specs are placed on a layered 3D head to compute the response at both sensors.">
+                <rect class="k ink" x="4" y="6" width="60" height="34" rx="6"/>
+                <rect class="hair" x="9" y="11" width="50" height="24" rx="2"/>
+                <rect class="chip" x="15" y="18" width="10" height="10" rx="1"/>
+                <rect class="chip" x="43" y="18" width="10" height="10" rx="1"/>
+                <path class="k mid" d="M25 23H31L34 19L37 23H43"/>
+                <text class="t3" x="1" y="53">CAD and board</text>
+                <rect class="k ink" x="24" y="68" width="20" height="20" rx="1.500"/>
+                <path class="k mid" d="M19 73H24M19 78H24M19 83H24M44 73H49M44 78H49M44 83H49"/>
+                <circle class="dot" cx="28.500" cy="72.500" r="1.400"/>
+                <text class="t3 c" x="34" y="106">chip specs</text>
+                <path class="k mid" d="M72 23C90 23 88 42 105 42M72 78C90 78 88 60 105 60"/>
+                <use href="#head" x="112" y="4" width="76" height="86"/>
+                <text class="t3 c" x="150" y="106">3D head layers</text>
+                <path class="k mid" d="M194 47H214M209 42l5 5l-5 5"/>
+                <path class="hair" stroke-dasharray="2 3" d="M241.500 8V86M259 8V86M276.500 8V86"/>
+                <use href="#st1" class="grn" x="222" y="14" width="74" height="21.500"/>
+                <use href="#st2" class="grn" x="222" y="56" width="74" height="21.500"/>
+                <text class="t3 c" x="259" y="106">both sensors</text>
+              </svg>
+              <p class="sno">Strategy 02</p>
+              <h3>Physics-Based Hardware Simulation</h3>
+              <p class="how">Plugs Temple's real hardware specs (enclosure CAD, circuit board layout, weight, sensor chip noise and timing, and adhesive footprint) onto a 3D human head model<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup><sup><a href="#ref-7">[7]</a></sup> to compute how vibrations actually reach both sensors<sup><a href="#ref-6">[6]</a></sup>.</p>
+              <p class="how">Locks the simulator to Temple's exact two-sensor geometry and timing instead of a generic sensor.</p>
+            </article>
+          </div>
+          <figcaption>Fig. 02: Two strategies, one simulator.</figcaption>
+        </figure>
+
+        <p class="callout">Physics locks the simulator to Temple's exact hardware. Data-driven simulation adds real human voice variety and scales to massive training sets.</p>
+      </section>
+
+      <section>
+        <h2>Early proof</h2>
+        <p>Tested cold on 21 unseen people, using 3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>. Fewer mistakes is better.</p>
+
+        <div class="tablewrap data">
+          <table>
+            <thead>
+              <tr><th scope="col">Speech AI</th><th scope="col" class="n">Mistakes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="name">Standard speech AI</span><small>untouched</small><span class="bar"><i style="width:100%"></i></span></td>
+                <td class="n">35.4%</td>
+              </tr>
+              <tr>
+                <td><span class="name">Trained on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:55.9%"></i></span></td>
+                <td class="n">19.8%</td>
+              </tr>
+              <tr class="now">
+                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:55.1%"></i></span></td>
+                <td class="n">19.5%</td>
+              </tr>
+              <tr>
+                <td><span class="name">Best trained model</span><small>26.3 hours of real recordings</small><span class="bar"><i style="width:41.8%"></i></span></td>
+                <td class="n">14.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="after">Training on simulated audio alone already edged past 2 full hours of real recordings on people the AI had never heard before.</p>
+        <p class="fine">French speech, Strategy 01 only. The simulator itself was tuned on 30 minutes of real recordings from 10 other people, and the small lead is effectively a tie.</p>
+      </section>
+
+      <section>
+        <h2>Hardware specs that build Temple's simulator</h2>
+        <p>Four inputs let us calibrate both simulation strategies directly to Temple's real device, with no hardware changes needed. We do all of this strictly <a href="https://www.argonrobotics.ai/nda">under NDA</a>.</p>
+        <ol class="specs">
+          <li><div><b>CAD, PCB layout, and weight</b><span>Models how vibrations travel through Temple's enclosure and board to both sensors.</span></div></li>
+          <li><div><b>Sensor chip names, orientation, and clock setup</b><span>Sets the exact noise floor, frequency range, and timing between both channels.</span></div></li>
+          <li><div><b>Adhesive tape type and contact footprint</b><span>Matches how skin vibrations enter Temple's exact mounting patch.</span></div></li>
+          <li><div><b>5 minutes of raw two-sensor audio + 1 minute silence</b><span>Grounds simulated output directly against real Temple recordings.</span></div></li>
+        </ol>
+        <p class="nda-note">Confidentiality: every CAD file, hardware spec, and raw recording is handled under mutual NDA. You can review and sign our standard agreement directly at <a href="https://www.argonrobotics.ai/nda">argonrobotics.ai/nda</a>.</p>
+      </section>
+
+      <section class="refgroup" aria-label="References and links">
+        <h3>References &amp; Links</h3>
+        <ol>
+          <li id="ref-1"><div><b>Alloy: A Multi-Material Physics Engine for Robot Learning</b> · Argon Robotics · <a href="https://alloy.argonrobotics.ai" target="_blank" rel="noopener noreferrer">alloy.argonrobotics.ai</a> · <a href="https://arxiv.org/abs/2611.16312" target="_blank" rel="noopener noreferrer">arXiv:2611.16312</a></div></li>
+          <li id="ref-2"><div><b>Argon Robotics Sim-to-Real &amp; Discovery-0</b> · <a href="https://www.argonrobotics.ai/discovery" target="_blank" rel="noopener noreferrer">argonrobotics.ai/discovery</a> · <a href="https://www.argonrobotics.ai/sim-to-real" target="_blank" rel="noopener noreferrer">argonrobotics.ai/sim-to-real</a></div></li>
+          <li id="ref-3"><div><b>Vibravox: Body-Conduction Speech Dataset</b> · Hauret et al. (2024) · <a href="https://arxiv.org/abs/2407.11828" target="_blank" rel="noopener noreferrer">arXiv:2407.11828</a> · <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Hugging Face</a></div></li>
+          <li id="ref-4"><div><b>Mechanical impedance of the skin-covered human head</b> · Surendran &amp; Stenfelt (2025), JASA · <a href="https://doi.org/10.1121/10.0036150" target="_blank" rel="noopener noreferrer">doi:10.1121/10.0036150</a></div></li>
+          <li id="ref-5"><div><b>Sensing Bone-Conducted Speech with Earbuds</b> · Weyer &amp; Jax (2026), JAES · <a href="https://arxiv.org/abs/2609.02165" target="_blank" rel="noopener noreferrer">arXiv:2609.02165</a></div></li>
+          <li id="ref-6"><div><b>Mouth-to-temple vibration transmission during speech</b> · Toya, Birkholz &amp; Unoki (2020), JSLHR · <a href="https://doi.org/10.1044/2020_JSLHR-20-00097" target="_blank" rel="noopener noreferrer">doi:10.1044/2020_JSLHR-20-00097</a></div></li>
+          <li id="ref-7"><div><b>Open 3D Human Head Anatomy</b> · <a href="https://itis.swiss/virtual-population/regional-human-models/mida-model" target="_blank" rel="noopener noreferrer">IT'IS MIDA Model</a> · <a href="https://green.univ-lorraine.fr/projects/tetmesheads/" target="_blank" rel="noopener noreferrer">TetMesHeads</a></div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Argon Robotics · San Francisco</span>
+    <a href="mailto:pranay@argonrobotics.ai">pranay@argonrobotics.ai</a>
+    <a href="https://www.argonrobotics.ai/">argonrobotics.ai</a>
+  </footer>
+</div>
+
+</body>
+</html>
