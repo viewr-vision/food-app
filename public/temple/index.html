@@ -152,6 +152,7 @@
     .transcript dt { font: 500 11px/1.5 var(--f-mono); color: var(--muted); padding-top: 3px; }
     .transcript dt.sim-lbl { color: var(--accent-ink); }
     .transcript dd { margin: 0; min-width: 0; font: 400 17.5px/1.38 var(--f-serif); color: var(--fg); }
+    .transcript dd .tr { display: block; font: 400 11px/1.45 var(--f-mono); color: var(--muted); margin-top: 2px; }
     .transcript dd.std { color: var(--muted); }
     .transcript dd.sim { color: var(--fg); font-weight: 400; }
 
@@ -424,8 +425,8 @@
         <p class="after">Simulated training alone already edged past 2 full hours of real recordings on unseen speakers.</p>
         <p class="fine">Public French Vibravox benchmark. Simulator calibrated on 30 minutes of recordings from 10 separate people.</p>
 
-        <h3 class="samples-head">Hear it yourself</h3>
-        <p class="samples-intro">Two real recordings from unseen test speakers, and what each speech AI transcribed from that exact clip.</p>
+        <h3 class="samples-head">Real test recordings</h3>
+        <p class="samples-intro">Two real side-of-head recordings from unseen French speakers, showing what each speech AI transcribed from the exact same clip.</p>
 
         <div class="samples">
           <div class="sample">
@@ -435,9 +436,9 @@
             </div>
             <dl class="transcript">
               <dt>Actual words</dt>
-              <dd>C'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;.</dd>
+              <dd>C'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;.<span class="tr">Translation: "It was cinema, however, that brought him immense popularity."</span></dd>
               <dt>Standard speech AI</dt>
-              <dd class="std">Et si tu crois le petit marque, il va lui apporter une marque sauf qu'il a re&ccedil;u.</dd>
+              <dd class="std">Et si tu crois le petit marque, il va lui apporter une marque sauf qu'il a re&ccedil;u.<span class="tr">Translation: "And if you believe the little mark, he will bring him a mark except he received."</span></dd>
               <dt class="sim-lbl">Trained on our sim</dt>
               <dd class="sim">c'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;</dd>
             </dl>
@@ -450,7 +451,7 @@
             </div>
             <dl class="transcript">
               <dt>Actual words</dt>
-              <dd>L'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e.</dd>
+              <dd>L'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e.<span class="tr">Translation: "The company was bought out several times."</span></dd>
               <dt>Standard speech AI</dt>
               <dd class="std">Lots of food, I didn't feel that rusty.</dd>
               <dt class="sim-lbl">Trained on our sim</dt>
