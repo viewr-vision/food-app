@@ -135,6 +135,30 @@
     .prose .after { font: 400 12.5px/1.6 var(--f-mono); color: var(--fg); margin: 0 0 6px; }
     .prose .fine { font: 400 11.5px/1.6 var(--f-mono); color: var(--muted); margin: 0; }
 
+    /* audio samples */
+    .samples-head { font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin: 34px 0 8px; }
+    .samples-intro { font: 400 12.5px/1.6 var(--f-mono); color: var(--muted); margin: 0 0 14px; }
+    .samples { display: grid; gap: 12px; margin: 0 0 10px; }
+    .sample { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 2px; padding: 14px 16px; }
+    .sample-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .sample-meta { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1.2 var(--f-mono); color: var(--muted); }
+    .badge { display: inline-block; font: 600 10px/1.2 var(--f-mono); padding: 2px 6px; border-radius: 1px; letter-spacing: .03em; }
+    .badge.exact { background: var(--accent); color: var(--on-accent); }
+    .badge.near { background: var(--bg); color: var(--fg-2); border: 1px solid var(--line-strong); }
+    .sample-controls { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .play-btn { appearance: none; display: inline-flex; align-items: center; gap: 6px; font: 500 11.5px/1 var(--f-mono); padding: 7px 10px; border-radius: 2px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); }
+    .play-btn.primary { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--fg); }
+    .play-btn:hover { border-color: var(--accent-ink); }
+    .play-btn.playing { background: var(--accent); border-color: var(--fg); color: var(--on-accent); }
+    .play-btn .ico { font-size: 9px; line-height: 1; }
+    .transcript { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px 14px; margin: 12px 0 0; }
+    .transcript dt { font: 500 11px/1.5 var(--f-mono); color: var(--muted); padding-top: 3px; }
+    .transcript dd { margin: 0; min-width: 0; font: 400 17.5px/1.38 var(--f-serif); color: var(--fg); }
+    .transcript dd .en { display: block; font: 400 11px/1.45 var(--f-mono); color: var(--muted); margin-top: 2px; }
+    .transcript dd.std { color: var(--muted); font-style: italic; }
+    .transcript dd.sim { color: var(--fg); border-left: 2px solid var(--accent-ink); padding-left: 10px; }
+    .transcript dd.sim .miss { background: rgba(22,25,26,.08); padding: 0 3px; border-radius: 1px; }
+
     /* spec list */
     .specs { list-style: none; padding: 0; margin: 22px 0 0; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--panel); counter-reset: s; }
     .specs li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 15px 16px; border-bottom: 1px solid var(--line); }
@@ -181,6 +205,10 @@
       th, td { padding-left: 12px; padding-right: 12px; }
       th.n, td.n { width: 84px; }
       .specs li { padding: 14px 12px; gap: 8px; }
+      .sample { padding: 13px 12px; }
+      .transcript { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .transcript dt { padding-top: 8px; }
+      .transcript dt:first-child { padding-top: 0; }
     }
   </style>
 </head>
@@ -394,15 +422,70 @@
                 <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:55.1%"></i></span></td>
                 <td class="n">19.5%</td>
               </tr>
-              <tr>
-                <td><span class="name">Best trained model</span><small>26.3 hours of real recordings</small><span class="bar"><i style="width:41.8%"></i></span></td>
-                <td class="n">14.8%</td>
-              </tr>
             </tbody>
           </table>
         </div>
         <p class="after">Simulated training alone already edged past 2 full hours of real recordings on unseen speakers.</p>
         <p class="fine">Public French Vibravox benchmark. Simulator calibrated on 30 minutes of recordings from 10 separate people.</p>
+
+        <h3 class="samples-head">Real unseen audio samples</h3>
+        <p class="samples-intro">Listen to real body-conducted test clips from unseen speakers, alongside what standard speech AI heard versus our simulator-trained AI.</p>
+
+        <div class="samples">
+          <article class="sample">
+            <div class="sample-top">
+              <span class="sample-meta">Sample 01 · 4.5s <span class="badge exact">EXACT MATCH</span></span>
+              <div class="sample-controls">
+                <button class="play-btn primary" type="button" data-src="/temple/samples/sample-01-body.mp3"><span class="ico">&#9654;</span><span class="lbl">Sensor audio</span></button>
+                <button class="play-btn" type="button" data-src="/temple/samples/sample-01-mic.mp3"><span class="ico">&#9654;</span><span class="lbl">Normal mic</span></button>
+              </div>
+            </div>
+            <dl class="transcript">
+              <dt>What was said</dt>
+              <dd>C'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;.<span class="en">English: It was cinema, however, that brought him immense popularity.</span></dd>
+              <dt>Standard AI</dt>
+              <dd class="std">Et si tu crois le petit marque, il va lui apporter une marque sauf qu'il a re&ccedil;u.</dd>
+              <dt>Simulator AI</dt>
+              <dd class="sim">c'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;</dd>
+            </dl>
+          </article>
+
+          <article class="sample">
+            <div class="sample-top">
+              <span class="sample-meta">Sample 02 · 3.1s <span class="badge exact">EXACT MATCH</span></span>
+              <div class="sample-controls">
+                <button class="play-btn primary" type="button" data-src="/temple/samples/sample-02-body.mp3"><span class="ico">&#9654;</span><span class="lbl">Sensor audio</span></button>
+                <button class="play-btn" type="button" data-src="/temple/samples/sample-02-mic.mp3"><span class="ico">&#9654;</span><span class="lbl">Normal mic</span></button>
+              </div>
+            </div>
+            <dl class="transcript">
+              <dt>What was said</dt>
+              <dd>L'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e.<span class="en">English: The company was bought out several times.</span></dd>
+              <dt>Standard AI</dt>
+              <dd class="std">Lots of food, I didn't feel that rusty.</dd>
+              <dt>Simulator AI</dt>
+              <dd class="sim">l'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e</dd>
+            </dl>
+          </article>
+
+          <article class="sample">
+            <div class="sample-top">
+              <span class="sample-meta">Sample 03 · 2.7s <span class="badge near">6 OF 7 WORDS</span></span>
+              <div class="sample-controls">
+                <button class="play-btn primary" type="button" data-src="/temple/samples/sample-03-body.mp3"><span class="ico">&#9654;</span><span class="lbl">Sensor audio</span></button>
+                <button class="play-btn" type="button" data-src="/temple/samples/sample-03-mic.mp3"><span class="ico">&#9654;</span><span class="lbl">Normal mic</span></button>
+              </div>
+            </div>
+            <dl class="transcript">
+              <dt>What was said</dt>
+              <dd>Il s&eacute;journe aussi chaque hiver en Floride.<span class="en">English: He also stays in Florida every winter.</span></dd>
+              <dt>Standard AI</dt>
+              <dd class="std">C'est toujours le plus fait qu'il y a en Floride.</dd>
+              <dt>Simulator AI</dt>
+              <dd class="sim">il s&eacute;journe aussi <span class="miss">tr&egrave;s</span> hiver en floride</dd>
+            </dl>
+          </article>
+        </div>
       </section>
 
       <section>
@@ -436,5 +519,44 @@
   </footer>
 </div>
 
+<script>
+(function () {
+  var player = new Audio();
+  var activeBtn = null;
+  function resetBtn(btn) {
+    if (!btn) return;
+    btn.classList.remove("playing");
+    btn.querySelector(".ico").innerHTML = "&#9654;";
+  }
+  player.addEventListener("ended", function () {
+    resetBtn(activeBtn);
+    activeBtn = null;
+  });
+  player.addEventListener("error", function () {
+    resetBtn(activeBtn);
+    activeBtn = null;
+  });
+  document.querySelectorAll(".play-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (activeBtn === btn && !player.paused) {
+        player.pause();
+        player.currentTime = 0;
+        resetBtn(btn);
+        activeBtn = null;
+        return;
+      }
+      resetBtn(activeBtn);
+      activeBtn = btn;
+      btn.classList.add("playing");
+      btn.querySelector(".ico").innerHTML = "&#9632;";
+      player.src = btn.getAttribute("data-src");
+      player.play().catch(function () {
+        resetBtn(btn);
+        activeBtn = null;
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
