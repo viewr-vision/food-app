@@ -399,25 +399,25 @@
 
       <section>
         <h2>Early proof</h2>
-        <p>Tested cold on 21 unseen people (3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>). Lower mistakes is better.</p>
+        <p>Tested cold on 21 unseen people (3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>). Higher word accuracy is better.</p>
 
         <div class="tablewrap data">
           <table>
             <thead>
-              <tr><th scope="col">Speech AI</th><th scope="col" class="n">Mistakes</th></tr>
+              <tr><th scope="col">Speech AI</th><th scope="col" class="n">Accuracy</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="name">Standard speech AI</span><small>untouched</small><span class="bar"><i style="width:100%"></i></span></td>
-                <td class="n">35.4%</td>
+                <td><span class="name">Standard speech AI</span><small>untouched</small><span class="bar"><i style="width:64.6%"></i></span></td>
+                <td class="n">64.6%</td>
               </tr>
               <tr>
-                <td><span class="name">Trained on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:55.9%"></i></span></td>
-                <td class="n">19.8%</td>
+                <td><span class="name">Trained on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:80.2%"></i></span></td>
+                <td class="n">80.2%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:55.1%"></i></span></td>
-                <td class="n">19.5%</td>
+                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:80.4%"></i></span></td>
+                <td class="n">80.4%</td>
               </tr>
             </tbody>
           </table>
