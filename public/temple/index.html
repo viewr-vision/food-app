@@ -395,17 +395,17 @@
         </figure>
 
         <p class="callout">Physics matches Temple's actual hardware. Data-driven simulation adds real human speech variety at scale.</p>
-        <p>Pairing simulator-trained speech models with a lightweight LLM text-correction pass can boost accuracy even further by using sentence context to resolve blurred consonants.</p>
+        <p>A lightweight LLM text-correction pass on top boosts accuracy further by resolving blurred words from context.</p>
       </section>
 
       <section>
         <h2>Early proof</h2>
-        <p>Tested cold on 21 unseen people (3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>) using Cohere Transcribe 2.0. Higher word accuracy is better.</p>
+        <p>21 unseen speakers, 3,064 real recordings (<a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a><sup><a href="#ref-3">[3]</a></sup>, Cohere 2.0).</p>
 
         <div class="tablewrap data">
           <table>
             <thead>
-              <tr><th scope="col">Speech AI</th><th scope="col" class="n">Accuracy</th></tr>
+              <tr><th scope="col">Model</th><th scope="col" class="n">Accuracy</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -413,25 +413,25 @@
                 <td class="n">84.8%</td>
               </tr>
               <tr>
-                <td><span class="name">Fine-tuned on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:88.9%"></i></span></td>
+                <td><span class="name">2h real recordings</span><small>40 people</small><span class="bar"><i style="width:88.9%"></i></span></td>
                 <td class="n">88.9%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:90.3%"></i></span></td>
+                <td><span class="name">Our simulator alone</span><small>0 real training data</small><span class="bar"><i style="width:90.3%"></i></span></td>
                 <td class="n">90.3%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Simulator + LLM text correction</span><small>63-clip check across all 21 test speakers</small><span class="bar"><i style="width:93.7%"></i></span></td>
+                <td><span class="name">Simulator + LLM correction</span><small>63-clip sample</small><span class="bar"><i style="width:93.7%"></i></span></td>
                 <td class="n">93.7%</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="after">Simulated training alone beat 2 full hours of real recordings on unseen speakers (90.3% vs 88.9%), and adding LLM text correction pushed accuracy to 93.7%.</p>
-        <p class="fine">Public French Vibravox benchmark on Cohere Transcribe 2.0. Simulator calibrated on 30 minutes of recordings from 10 separate people. First three rows are full 3,064-clip locked test scores; LLM text correction is measured on 63 speaker-balanced clips across all 21 test speakers (92.0% simulator alone on those same 63 clips).</p>
+        <p class="after">Simulator alone beats 2h real data; LLM correction reaches 93.7%.</p>
+        <p class="fine">30 min calibration (10 people). LLM row: 63 balanced clips across all 21 speakers.</p>
 
         <h3 class="samples-head">Real test recordings</h3>
-        <p class="samples-intro">Two real side-of-head recordings from unseen French speakers, showing what Base Cohere 2.0 and our simulator-trained Cohere 2.0 transcribed from the exact same clip.</p>
+        <p class="samples-intro">Same unseen real clip: Base Cohere 2.0 vs our simulator.</p>
 
         <div class="samples">
           <div class="sample">
