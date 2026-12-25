@@ -395,12 +395,12 @@
         </figure>
 
         <p class="callout">Physics matches Temple's actual hardware. Data-driven simulation adds real human speech variety at scale.</p>
-        <p>Adding a lightweight LLM text-correction step on top boosts accuracy further by fixing muffled words from sentence context.</p>
+        <p>Adding lightweight LLM text correction on top boosts accuracy further by fixing muffled words from sentence context.</p>
       </section>
 
       <section>
         <h2>Early proof</h2>
-        <p>Tested on 3,064 real side-of-head speech clips from 21 unseen people (<a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a><sup><a href="#ref-3">[3]</a></sup>), measuring word accuracy on Cohere 2.0.</p>
+        <p>Word accuracy on 3,064 real side-of-head speech clips from 21 unseen people (<a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a><sup><a href="#ref-3">[3]</a></sup>, Cohere 2.0).</p>
 
         <div class="tablewrap data">
           <table>
@@ -409,29 +409,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="name">Base Cohere 2.0</span><small>out of the box</small><span class="bar"><i style="width:84.8%"></i></span></td>
+                <td><span class="name">Base Cohere 2.0</span><span class="bar"><i style="width:84.8%"></i></span></td>
                 <td class="n">84.8%</td>
               </tr>
               <tr>
-                <td><span class="name">Fine-tuned on 2h real recordings</span><small>40 speakers</small><span class="bar"><i style="width:88.9%"></i></span></td>
+                <td><span class="name">Fine-tuned on 2h real recordings</span><span class="bar"><i style="width:88.9%"></i></span></td>
                 <td class="n">88.9%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Trained on our simulator alone</span><small>zero real recordings in AI training</small><span class="bar"><i style="width:90.3%"></i></span></td>
+                <td><span class="name">Trained on our simulator alone</span><span class="bar"><i style="width:90.3%"></i></span></td>
                 <td class="n">90.3%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Simulator + LLM text correction</span><small>fixes muffled words using context</small><span class="bar"><i style="width:93.7%"></i></span></td>
-                <td class="n">93.7%</td>
+                <td><span class="name">Simulator + LLM text correction</span><span class="bar"><i style="width:92.1%"></i></span></td>
+                <td class="n">92.1%</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="after">Our simulator alone beats 2 hours of real recordings, and LLM text correction pushes accuracy to 93.7%.</p>
-        <p class="fine">Simulator calibrated from 30 minutes of recordings (10 separate people). LLM row measured on 63 clips across all 21 test speakers.</p>
+        <p class="fine">Simulator calibrated from 30 minutes of recordings (10 separate people); zero real recordings used in speech AI training.</p>
 
         <h3 class="samples-head">Real test recordings</h3>
-        <p class="samples-intro">Hear two real unseen side-of-head clips and compare what Base Cohere 2.0 heard versus our simulator-trained model.</p>
+        <p class="samples-intro">Hear two real unseen side-of-head clips and compare Base Cohere 2.0 against our simulator-trained model.</p>
 
         <div class="samples">
           <div class="sample">
