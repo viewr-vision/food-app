@@ -395,11 +395,12 @@
         </figure>
 
         <p class="callout">Physics matches Temple's actual hardware. Data-driven simulation adds real human speech variety at scale.</p>
+        <p>Pairing simulator-trained speech models with a lightweight LLM text-correction pass can boost accuracy even further by using sentence context to resolve blurred consonants.</p>
       </section>
 
       <section>
         <h2>Early proof</h2>
-        <p>Tested cold on 21 unseen people (3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>). Higher word accuracy is better.</p>
+        <p>Tested cold on 21 unseen people (3,064 real side-of-head recordings from public <a href="https://huggingface.co/datasets/Cnam-LMSSC/vibravox" target="_blank" rel="noopener noreferrer">Vibravox</a> data<sup><a href="#ref-3">[3]</a></sup>) using Cohere Transcribe 2.0. Higher word accuracy is better.</p>
 
         <div class="tablewrap data">
           <table>
@@ -408,54 +409,58 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="name">Standard speech AI</span><small>untouched</small><span class="bar"><i style="width:64.6%"></i></span></td>
-                <td class="n">64.6%</td>
+                <td><span class="name">Base Cohere 2.0</span><small>untouched</small><span class="bar"><i style="width:84.8%"></i></span></td>
+                <td class="n">84.8%</td>
               </tr>
               <tr>
-                <td><span class="name">Trained on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:80.2%"></i></span></td>
-                <td class="n">80.2%</td>
+                <td><span class="name">Fine-tuned on 2 hours of real recordings</span><small>40 people</small><span class="bar"><i style="width:88.9%"></i></span></td>
+                <td class="n">88.9%</td>
               </tr>
               <tr class="now">
-                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:80.4%"></i></span></td>
-                <td class="n">80.4%</td>
+                <td><span class="name">Trained on our simulator alone</span><small>0 real recordings in AI training</small><span class="bar"><i style="width:90.3%"></i></span></td>
+                <td class="n">90.3%</td>
+              </tr>
+              <tr class="now">
+                <td><span class="name">Simulator + LLM text correction</span><small>63-clip check across all 21 test speakers</small><span class="bar"><i style="width:93.7%"></i></span></td>
+                <td class="n">93.7%</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="after">Simulated training alone already edged past 2 full hours of real recordings on unseen speakers.</p>
-        <p class="fine">Public French Vibravox benchmark. Simulator calibrated on 30 minutes of recordings from 10 separate people.</p>
+        <p class="after">Simulated training alone beat 2 full hours of real recordings on unseen speakers (90.3% vs 88.9%), and adding LLM text correction pushed accuracy to 93.7%.</p>
+        <p class="fine">Public French Vibravox benchmark on Cohere Transcribe 2.0. Simulator calibrated on 30 minutes of recordings from 10 separate people. First three rows are full 3,064-clip locked test scores; LLM text correction is measured on 63 speaker-balanced clips across all 21 test speakers (92.0% simulator alone on those same 63 clips).</p>
 
         <h3 class="samples-head">Real test recordings</h3>
-        <p class="samples-intro">Two real side-of-head recordings from unseen French speakers, showing what each speech AI transcribed from the exact same clip.</p>
+        <p class="samples-intro">Two real side-of-head recordings from unseen French speakers, showing what Base Cohere 2.0 and our simulator-trained Cohere 2.0 transcribed from the exact same clip.</p>
 
         <div class="samples">
           <div class="sample">
             <div class="sample-top">
-              <button class="play-btn" type="button" data-src="/temple/samples/sample-01-body.mp3"><span class="ico">&#9654;</span><span>Play real recording</span><span class="dur">4.5s</span></button>
+              <button class="play-btn" type="button" data-src="/temple/samples/sample-01-body.mp3"><span class="ico">&#9654;</span><span>Play real recording</span><span class="dur">4.3s</span></button>
               <span class="sample-tag">Exact match</span>
             </div>
             <dl class="transcript">
               <dt>Actual words</dt>
-              <dd>C'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;.<span class="tr">Translation: "It was cinema, however, that brought him immense popularity."</span></dd>
-              <dt>Standard speech AI</dt>
-              <dd class="std">Et si tu crois le petit marque, il va lui apporter une marque sauf qu'il a re&ccedil;u.<span class="tr">Translation: "And if you believe the little mark, he will bring him a mark except he received."</span></dd>
+              <dd>Mais c'est dans l'&eacute;criture de fiction qu'il obtient ses premiers succ&egrave;s.<span class="tr">Translation: "But it is in fiction writing that he achieves his first successes."</span></dd>
+              <dt>Base Cohere 2.0</dt>
+              <dd class="std">Mais c'est dans l'&eacute;criture de fiction que l'espace est tr&egrave;s important.<span class="tr">Translation: "But it is in fiction writing that space is very important."</span></dd>
               <dt class="sim-lbl">Trained on our sim</dt>
-              <dd class="sim">c'est toutefois le cin&eacute;ma qui va lui apporter une immense popularit&eacute;</dd>
+              <dd class="sim">Mais c'est dans l'&eacute;criture de fiction qu'il obtient ses premiers succ&egrave;s.</dd>
             </dl>
           </div>
 
           <div class="sample">
             <div class="sample-top">
-              <button class="play-btn" type="button" data-src="/temple/samples/sample-02-body.mp3"><span class="ico">&#9654;</span><span>Play real recording</span><span class="dur">3.1s</span></button>
+              <button class="play-btn" type="button" data-src="/temple/samples/sample-02-body.mp3"><span class="ico">&#9654;</span><span>Play real recording</span><span class="dur">3.0s</span></button>
               <span class="sample-tag">Exact match</span>
             </div>
             <dl class="transcript">
               <dt>Actual words</dt>
-              <dd>L'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e.<span class="tr">Translation: "The company was bought out several times."</span></dd>
-              <dt>Standard speech AI</dt>
-              <dd class="std">Lots of food, I didn't feel that rusty.</dd>
+              <dd>Ce d&eacute;but est rapide, voire brutal.<span class="tr">Translation: "This start is fast, even brutal."</span></dd>
+              <dt>Base Cohere 2.0</dt>
+              <dd class="std">Le b&eacute;b&eacute; est rapide, on va adorer quand m&ecirc;me.<span class="tr">Translation: "The baby is fast, we'll love it anyway."</span></dd>
               <dt class="sim-lbl">Trained on our sim</dt>
-              <dd class="sim">l'entreprise a &eacute;t&eacute; plusieurs fois rachet&eacute;e</dd>
+              <dd class="sim">Ce d&eacute;but est rapide, voire brutal.</dd>
             </dl>
           </div>
         </div>
